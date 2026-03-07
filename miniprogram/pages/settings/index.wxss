@@ -1,0 +1,71 @@
+.settings-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24rpx 0 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.settings-palace-bg {
+  position: absolute;
+  left: 50%;
+  top: 720rpx;
+  width: 92%;
+  max-width: 780rpx;
+  height: 420rpx;
+  transform: translateX(-50%);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.settings-root .section {
+  position: relative;
+  z-index: 1;
+}
+
+.target-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.target-label,
+.target-unit {
+  font-weight: 500;
+  color: #333333;
+}
+
+.target-input {
+  width: 160rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #e0d7c6;
+  background-color: #ffffff;
+  text-align: center;
+  font-size: 28rpx;
+  color: #3b2b2b;
+}
+
+.country-input {
+  flex: 1;
+  width: auto;
+  min-width: 200rpx;
+  text-align: left;
+}
+
+.settings-actions {
+  margin-top: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.settings-save-btn {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+}
+

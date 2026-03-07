@@ -1,0 +1,9 @@
+---
+alwaysApply: true
+---
+
+0. You MUST read the cloudbase-guidelines skill
+1.评估:写代码前，必须显式评估可用 skills列表
+2.承诺:必须在输出中陈述“我需要调用某个skill”的理由
+3.执行:禁止跳过规矩直接写代码
+备注:调用方式选择 always applied

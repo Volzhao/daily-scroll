@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ae0404",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#230f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "Noto Serif SC", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Noto Serif", "Noto Serif SC", serif
+    }
+.paper-texture {
+    background-color: #f8f5f5;
+    position: relative
+    }</style>
+<style>body {
+    font-family: "Noto Serif", "Noto Serif SC", serif
+    }
+.paper-texture {
+    background-color: #f8f5f5;
+    position: relative
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col paper-texture group/design-root overflow-x-hidden max-w-2xl mx-auto border-x border-primary/10 shadow-xl bg-[#f8f5f5]">
+<!-- TopAppBar -->
+<div class="flex items-center sticky top-0 z-10 p-4 pb-2 justify-between border-b border-primary/10">
+<div class="text-primary flex size-12 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-2xl">close</span>
+</div>
+<h2 class="text-primary text-xl font-bold leading-tight tracking-tight flex-1 text-center font-display">每日奏折</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded h-12 bg-transparent text-primary gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex flex-col gap-6 p-6">
+<!-- Category Selection -->
+<section>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="w-1 h-5 bg-primary rounded-full"></span>
+                    分类选择
+                </h3>
+<div class="flex gap-3 flex-wrap">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-white px-5 cursor-pointer shadow-sm">
+<p class="text-sm font-medium leading-normal">财经</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg text-primary border border-primary/20 px-5 cursor-pointer hover:bg-primary/20 transition-colors">
+<p class="text-sm font-medium leading-normal">律法</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg text-primary border border-primary/20 px-5 cursor-pointer hover:bg-primary/20 transition-colors">
+<p class="text-sm font-medium leading-normal">时政</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg text-primary border border-primary/20 px-5 cursor-pointer hover:bg-primary/20 transition-colors">
+<p class="text-sm font-medium leading-normal">随感</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg text-primary border border-primary/20 px-5 cursor-pointer hover:bg-primary/20 transition-colors">
+<p class="text-sm font-medium leading-normal">自定义</p>
+</div>
+</div>
+</section>
+<!-- Title/Link Input -->
+<section>
+<label class="flex flex-col w-full">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="w-1 h-5 bg-primary rounded-full"></span>
+                        标题或文章链接
+                    </p>
+<div class="relative group">
+<input class="form-input flex w-full rounded-xl text-slate-900 focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-primary/20 focus:border-primary h-14 placeholder:text-slate-400 p-4 text-base font-normal leading-normal transition-all bg-white" placeholder="请输入标题或粘贴文章链接" value=""/>
+<span class="material-symbols-outlined absolute right-4 top-4 text-slate-300 group-focus-within:text-primary transition-colors">link</span>
+</div>
+</label>
+</section>
+<!-- Source Type Selector -->
+<section>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="w-1 h-5 bg-primary rounded-full"></span>
+                    来源类型
+                </h3>
+<div class="grid grid-cols-3 gap-3">
+<div class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-primary bg-primary/5 text-primary cursor-pointer">
+<span class="material-symbols-outlined mb-1">article</span>
+<span class="text-sm font-bold">公众号</span>
+</div>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl border border-primary/20 text-slate-600 cursor-pointer hover:border-primary/40 transition-all">
+<span class="material-symbols-outlined mb-1">language</span>
+<span class="text-sm font-bold">其他网页</span>
+</div>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl border border-primary/20 text-slate-600 cursor-pointer hover:border-primary/40 transition-all">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="text-sm font-bold">随心感悟</span>
+</div>
+</div>
+</section>
+<!-- Memorial Body Textarea -->
+<section class="flex-1 min-h-[400px] flex flex-col">
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="w-1 h-5 bg-primary rounded-full"></span>
+                    奏折正文
+                </h3>
+<div class="relative flex-1 group">
+<textarea class="form-textarea w-full h-full min-h-[300px] rounded-xl text-slate-900 focus:outline-0 focus:ring-2 focus:ring-primary/20 border border-primary/20 focus:border-primary p-6 text-lg font-normal leading-relaxed placeholder:text-slate-300 italic transition-all resize-none bg-white" placeholder="陛下请在此书写圣裁..."></textarea>
+<div class="absolute bottom-4 right-4 text-slate-300 text-xs pointer-events-none">
+                        纸短情长，字字珠玑
+                    </div>
+</div>
+</section>
+</div>
+<!-- Bottom Actions -->
+<div class="mt-auto p-6 pb-10 to-transparent">
+<div class="flex flex-col gap-3">
+<button class="w-full flex items-center justify-center rounded-xl h-14 bg-primary text-white gap-2 text-lg font-bold leading-normal tracking-wider shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">history_edu</span>
+                    提交并请太傅批阅
+                </button>
+<button class="w-full flex items-center justify-center rounded-xl h-14 border border-primary/30 text-primary gap-2 text-base font-bold leading-normal transition-all hover:bg-primary/5">
+<span class="material-symbols-outlined">drafts</span>
+                    保存草稿
+                </button>
+</div>
+<p class="text-center text-slate-400 text-xs mt-4">臣等正虚位以待，望陛下勤勉政事</p>
+</div>
+<!-- Aesthetic Decoration -->
+</div>
+</body></html>

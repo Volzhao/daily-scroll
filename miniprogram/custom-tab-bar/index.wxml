@@ -1,0 +1,14 @@
+<view class="mrzz-tabbar-root">
+  <view class="mrzz-tabbar-inner">
+    <block wx:for="{{list}}" wx:key="pagePath">
+      <view
+        class="mrzz-tabbar-item {{selected === index ? 'mrzz-tabbar-item-active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onTap"
+      >
+        <text class="mrzz-tabbar-text">{{item.text}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+

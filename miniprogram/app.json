@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/category/index",
+    "pages/edit/index",
+    "pages/review/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "每日奏折",
+    "navigationBarBackgroundColor": "#C84032",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f0e6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#C84032",
+    "backgroundColor": "#f5f0e6",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "批阅奏折"
+      },
+      {
+        "pagePath": "pages/review/index",
+        "text": "历史复盘"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

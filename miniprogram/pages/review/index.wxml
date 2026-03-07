@@ -1,0 +1,112 @@
+<view class="review-root">
+  <!-- 顶部仪表盘：御批成就，激励用户 -->
+  <view class="dashboard-wrap">
+    <view class="dashboard-hero">
+      <view class="dashboard-hero-side dashboard-hero-left">
+        <image class="dashboard-hero-avatar" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小皇帝.png" mode="aspectFit" />
+      </view>
+      <view class="dashboard-hero-center">
+        <view class="dashboard-hero-crown"></view>
+        <view class="dashboard-hero-title">御批成就</view>
+        <view class="dashboard-hero-row">
+          <view class="dashboard-hero-value">{{stats.totalWords}}</view>
+          <view class="dashboard-hero-unit">字</view>
+        </view>
+        <view class="dashboard-hero-label">累计著字数</view>
+        <view class="dashboard-hero-slogan">{{heroSlogan}}</view>
+      </view>
+      <view class="dashboard-hero-side dashboard-hero-right">
+        <image class="dashboard-hero-avatar" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小太傅.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="dashboard-grid">
+      <view class="dashboard-card">
+        <view class="dashboard-card-accent"></view>
+        <view class="dashboard-label">累计批阅日</view>
+        <view class="dashboard-value">{{stats.totalDays}}</view>
+      </view>
+      <view class="dashboard-card">
+        <view class="dashboard-card-accent"></view>
+        <view class="dashboard-label">奏折总数</view>
+        <view class="dashboard-value">{{stats.totalCount}}</view>
+      </view>
+      <view class="dashboard-card">
+        <view class="dashboard-card-accent"></view>
+        <view class="dashboard-label">连续批阅日</view>
+        <view class="dashboard-value">{{stats.streakDays}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索与筛选 -->
+  <view class="section review-search-section">
+    <view class="search-wrapper">
+      <view class="search-icon">搜</view>
+      <input
+        class="search-input"
+        placeholder="搜索奏折标题或关键词…"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+    <view class="filter-wrap">
+      <scroll-view
+        class="filter-scroll"
+        scroll-x="true"
+        show-scrollbar="{{true}}"
+        enhanced="{{true}}"
+      >
+        <view class="filter-row">
+          <view
+            class="filter-pill {{filterCategory === '' ? 'filter-pill-active' : ''}}"
+            data-cat=""
+            bindtap="onFilterTap"
+          >全部</view>
+          <view
+            wx:for="{{filterCategories}}"
+            wx:key="*this"
+            class="filter-pill {{filterCategory === item ? 'filter-pill-active' : ''}}"
+            data-cat="{{item}}"
+            bindtap="onFilterTap"
+          >{{item}}</view>
+        </view>
+      </scroll-view>
+      <view class="filter-scroll-hint">← 左右滑动查看更多 →</view>
+    </view>
+  </view>
+
+  <!-- 历史列表：外框与标题固定，仅列表内容滚动 -->
+  <view class="section review-list-section">
+    <view class="section-title-row">
+      <view class="section-title-indicator"></view>
+      <view class="section-title">历史奏折</view>
+    </view>
+    <scroll-view class="review-list-scroll" scroll-y="true">
+      <block wx:if="{{list.length === 0}}">
+        <view class="empty-text">尚无奏折记录，且待圣心亲临御笔。</view>
+      </block>
+
+      <block wx:else>
+        <block wx:for="{{filteredList}}" wx:key="_id">
+          <view class="note-item" bindtap="goDetail" bindlongpress="onNoteLongPress" data-id="{{item._id}}">
+            <view class="note-left">
+              <view class="note-category-dot" style="background: {{item.categoryColor || '#ae0404'}}"></view>
+              <view class="note-body">
+                <view class="note-title">{{item.title || "无标题·来自链接"}}</view>
+                <view class="note-meta">{{item.wordCount || (item.content && item.content.length) || 0}} 字</view>
+              </view>
+            </view>
+            <view class="note-right">
+              <view class="note-date">{{item.date}}</view>
+              <view class="note-tags">
+                <view class="note-category-tag">{{item.categoryLabel || "未分类"}}</view>
+                <view class="note-ai-badge" wx:if="{{item.aiComment}}">朱批</view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+    </scroll-view>
+  </view>
+</view>
+

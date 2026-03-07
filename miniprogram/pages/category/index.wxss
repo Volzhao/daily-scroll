@@ -1,0 +1,85 @@
+@import "../../app.wxss";
+
+.category-root {
+  min-height: 100vh;
+  padding: 32rpx;
+  padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.category-list {
+  margin-bottom: 60rpx;
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  background: #fdf6e3;
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(174, 4, 4, 0.08);
+  box-shadow: 0 4rpx 16rpx rgba(87, 54, 38, 0.06);
+}
+
+.category-card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5c4033;
+  flex: 1;
+}
+
+.category-card-delete {
+  font-size: 26rpx;
+  color: #a0784a;
+  padding: 8rpx 20rpx;
+  flex-shrink: 0;
+}
+
+.category-add-wrap {
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.category-add-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #5c4033;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.category-add-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.category-add-input {
+  flex: 1;
+  height: 88rpx;
+  padding: 0 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #ead7b7;
+  font-size: 28rpx;
+  color: #3b2b2b;
+  box-sizing: border-box;
+}
+
+.category-add-btn {
+  width: 160rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(180deg, #b00808 0%, #ae0404 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 6rpx 20rpx rgba(174, 4, 4, 0.3);
+}

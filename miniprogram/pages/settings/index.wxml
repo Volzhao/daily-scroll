@@ -1,0 +1,54 @@
+<view class="settings-root">
+  <image class="settings-palace-bg" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/建筑1.png" mode="aspectFill" />
+
+  <view class="section">
+    <view class="section-title">我的国家名</view>
+    <view class="target-row">
+      <input
+        class="target-input country-input"
+        type="text"
+        value="{{countryName}}"
+        bindinput="onCountryInput"
+        placeholder="如：大明、朕之（留空显示「国情」）"
+        maxlength="8"
+      />
+      <text class="target-unit">国情</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">每日勤政目标 · 批阅奏章数</view>
+    <view class="target-row">
+      <text class="target-label">每日至少批阅</text>
+      <input
+        class="target-input"
+        type="number"
+        value="{{dailyTargetCount}}"
+        bindinput="onCountInput"
+      />
+      <text class="target-unit">章</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">每日勤政目标 · 著字数（可选）</view>
+    <view class="target-row">
+      <text class="target-label">每日至少</text>
+      <input
+        class="target-input"
+        type="number"
+        value="{{dailyTargetWords}}"
+        bindinput="onWordsInput"
+        placeholder="可留空"
+      />
+      <text class="target-unit">字</text>
+    </view>
+  </view>
+
+  <view class="section settings-actions">
+    <view class="primary-btn settings-save-btn" bindtap="onSave">
+      奉旨保存
+    </view>
+  </view>
+</view>
+

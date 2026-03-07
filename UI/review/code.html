@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ae0404",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#230f0f",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "Noto Serif SC", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .parchment-bg {
+            background-color: #f4e9d5;
+            background-image: radial-gradient(#d9c5a3 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col max-w-md mx-auto border-x border-primary/10 bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- Header -->
+<div class="flex items-center p-4 justify-between border-b border-primary/10">
+<div class="text-primary flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-primary text-xl font-bold leading-tight tracking-tight flex-1 text-center">奏折评议</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Memorial Summary -->
+<div class="p-6 bg-white/50 dark:bg-black/20 border-b border-primary/5">
+<h3 class="text-primary/70 text-sm font-bold uppercase tracking-widest mb-3">奏折摘要</h3>
+<div class="relative">
+<span class="absolute -left-2 top-0 text-primary/20 text-4xl">“</span>
+<p class="text-slate-700 dark:text-slate-300 text-base leading-relaxed pl-4 italic">
+                    臣闻天道酬勤，今日所思关于民生利弊，深感陛下忧国忧民之情。关于江南水患之治，臣以为当以疏浚为主，筑堤为辅...
+                </p>
+<div class="flex justify-end mt-2">
+<span class="text-xs text-primary/50">— 陛下今日所奏</span>
+</div>
+</div>
+</div>
+<!-- Main Content: Taifu's Comments -->
+<div class="flex-1 p-4">
+<div class="text-center mb-6">
+<h3 class="text-primary text-2xl font-bold leading-tight py-2 border-y-2 border-primary/20 inline-block px-8">太傅批语</h3>
+</div>
+<!-- Scroll Visual Container -->
+<div class="relative parchment-bg rounded-lg shadow-xl p-8 border border-primary/20 overflow-hidden">
+<!-- Top Scroll Roll Decoration -->
+<div class="absolute top-0 left-0 right-0 h-2 bg-primary/10"></div>
+<div class="space-y-8">
+<!-- General Comment -->
+<section>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">history_edu</span>
+<h4 class="font-bold text-primary/80">总评</h4>
+</div>
+<p class="text-slate-800 text-lg font-bold leading-snug">
+                            陛下此番见解，可谓深思熟虑，切中肯綮。心系黎元，实乃大国之幸也。
+                        </p>
+</section>
+<!-- Insights & Intent -->
+<section>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">lightbulb</span>
+<h4 class="font-bold text-primary/80">洞察与圣意</h4>
+</div>
+<div class="space-y-2 text-slate-700 leading-relaxed">
+<p class="flex gap-2">
+<span class="text-green-700 font-bold">●</span>
+<span>以疏浚代单纯筑堤，洞悉水性，极具远见。</span>
+</p>
+<p class="flex gap-2">
+<span class="text-primary font-bold">○</span>
+<span>唯对工程耗费及民夫调遣之困，尚需进一步权衡利弊。</span>
+</p>
+</div>
+</section>
+<!-- Structure & Logic -->
+<section>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">account_tree</span>
+<h4 class="font-bold text-primary/80">逻辑脉络</h4>
+</div>
+<p class="text-slate-700 leading-relaxed">
+                            论述层层递进，甚佳。若能先论“民生之苦”，再引“治水之策”，末附“预期之效”，则文章气势更显宏大。
+                        </p>
+</section>
+<!-- Expression & Language -->
+<section>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-lg">auto_fix_high</span>
+<h4 class="font-bold text-primary/80">润色雅正</h4>
+</div>
+<div class="bg-primary/5 p-4 rounded-lg border-l-4 border-primary">
+<p class="text-xs text-primary/60 mb-1">原句：</p>
+<p class="text-slate-500 line-through text-sm mb-3">我觉得江南那边的水灾很严重，应该赶紧想办法解决。</p>
+<p class="text-xs text-primary/60 mb-1">拟改：</p>
+<p class="text-slate-900 font-bold italic">“江南水旱，灾情枕藉。臣忧心如焚，思量破敌之策，刻不容缓。”</p>
+</div>
+</section>
+</div>
+<!-- Bottom Scroll Roll Decoration -->
+<div class="absolute bottom-0 left-0 right-0 h-2 bg-primary/10"></div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="p-6 space-y-3 bg-background-light dark:bg-background-dark border-t border-primary/10">
+<button class="w-full bg-primary text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">edit_note</span>
+                重拟奏折
+            </button>
+<div class="flex gap-3">
+<button class="flex-1 bg-white dark:bg-slate-800 border border-primary/30 text-primary font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">share</span>
+                    宣旨分享
+                </button>
+<button class="flex-1 bg-white dark:bg-slate-800 border border-primary/30 text-primary font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">download</span>
+                    保存画卷
+                </button>
+</div>
+</div>
+<!-- Navigation Bar -->
+<div class="flex gap-2 border-t border-primary/10 bg-white dark:bg-background-dark px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary/40" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">book</span>
+</div>
+<p class="text-xs font-medium leading-normal">书房</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variant-settings: 'FILL' 1">scrollable_header</span>
+</div>
+<p class="text-xs font-medium leading-normal">阅览</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary/40" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-xs font-medium leading-normal">我的</p>
+</a>
+</div>
+</div>
+</body></html>

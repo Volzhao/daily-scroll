@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historical Review - Daily Memorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#ae0404",
+                "background-light": "#f8f5f5",
+                "background-dark": "#230f0f",
+              },
+              fontFamily: {
+                "display": ["Noto Serif", "serif"],
+                "sans": ["Noto Sans", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Noto Serif', serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto min-h-screen flex flex-col border-x border-primary/10 bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-primary/10">
+<div class="flex items-center p-4 justify-between">
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-primary">历史奏折 (Historical Review)</h1>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">calendar_month</span>
+</button>
+</div>
+<!-- Search and Filter Bar -->
+<div class="px-4 pb-4 space-y-3">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-primary/60 group-focus-within:text-primary">
+<span class="material-symbols-outlined text-sm">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-primary/20 rounded-lg bg-primary/5 focus:ring-1 focus:ring-primary focus:border-primary text-sm placeholder-primary/40" placeholder="搜索奏折标题或关键词..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary text-white px-4 text-xs font-medium">
+                        全部分类
+                    </button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary/10 text-primary border border-primary/20 px-4 text-xs font-medium">
+                        政务 <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary/10 text-primary border border-primary/20 px-4 text-xs font-medium">
+                        军事 <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary/10 text-primary border border-primary/20 px-4 text-xs font-medium">
+                        民生 <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary/10 text-primary border border-primary/20 px-4 text-xs font-medium">
+                        经济 <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Stats -->
+<div class="p-4 grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-2 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl">event_available</span>
+<div class="flex flex-col">
+<h2 class="text-2xl font-bold font-display text-primary leading-none">365</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">累积坚持 (Days)</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl">local_fire_department</span>
+<div class="flex flex-col">
+<h2 class="text-2xl font-bold font-display text-primary leading-none">42</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">连续批阅 (Streak)</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl">history_edu</span>
+<div class="flex flex-col">
+<h2 class="text-2xl font-bold font-display text-primary leading-none">1,280</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">奏折总数 (Memorials)</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/50 p-4 shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl">description</span>
+<div class="flex flex-col">
+<h2 class="text-2xl font-bold font-display text-primary leading-none">850k</h2>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-1">字数统计 (Words)</p>
+</div>
+</div>
+</div>
+<!-- List Section -->
+<main class="flex-1 px-4 pb-20">
+<div class="flex items-center justify-between mb-4 mt-2">
+<h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest">历史记录</h3>
+<span class="text-xs text-primary font-medium">按时间降序</span>
+</div>
+<div class="space-y-4">
+<!-- Memorial Item 1 -->
+<div class="flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/40 p-4 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-primary/60 uppercase tracking-tighter">壬寅年 腊月 十五</span>
+<h4 class="text-lg font-bold font-display group-hover:text-primary transition-colors">关于江南织造盈余归公奏</h4>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold">政务类</span>
+<div class="flex items-center gap-1 text-amber-600">
+<span class="material-symbols-outlined text-xs fill-1">auto_awesome</span>
+<span class="text-[10px] font-medium">AI 智审</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-gradient-to-r from-primary/20 via-primary/5 to-transparent"></div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed italic">
+                        “臣等谨奏：江南织造近年岁入充盈，除去开支，尚余银两万余。拟将其悉数归公，以充国库……”
+                    </p>
+</div>
+<!-- Memorial Item 2 -->
+<div class="flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/40 p-4 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-primary/60 uppercase tracking-tighter">壬寅年 腊月 初八</span>
+<h4 class="text-lg font-bold font-display group-hover:text-primary transition-colors">西北边陲茶马贸易疏</h4>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold">经济类</span>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-xs">done_all</span>
+<span class="text-[10px] font-medium">已归档</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-gradient-to-r from-primary/20 via-primary/5 to-transparent"></div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed italic">
+                        “西北番僧求市茶叶，岁额渐增。臣巡查马市，见私茶贸易颇盛，恐有伤国本……”
+                    </p>
+</div>
+<!-- Memorial Item 3 -->
+<div class="flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/40 p-4 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-primary/60 uppercase tracking-tighter">壬寅年 腊月 初三</span>
+<h4 class="text-lg font-bold font-display group-hover:text-primary transition-colors">请修缮京畿河道疏</h4>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold">民生类</span>
+<div class="flex items-center gap-1 text-amber-600">
+<span class="material-symbols-outlined text-xs fill-1">auto_awesome</span>
+<span class="text-[10px] font-medium">AI 智审</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-gradient-to-r from-primary/20 via-primary/5 to-transparent"></div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed italic">
+                        “京畿一带，夏秋多雨。河道淤塞多年，不仅有碍漕运，更恐雨季洪涝……”
+                    </p>
+</div>
+<!-- Memorial Item 4 -->
+<div class="flex flex-col gap-3 rounded-xl border border-primary/10 bg-white dark:bg-slate-900/40 p-4 hover:border-primary/30 transition-colors cursor-pointer group opacity-75">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-bold text-primary/60 uppercase tracking-tighter">壬寅年 冬月 廿七</span>
+<h4 class="text-lg font-bold font-display group-hover:text-primary transition-colors">九省通衢关税折</h4>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold">经济类</span>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-xs">done_all</span>
+<span class="text-[10px] font-medium">已归档</span>
+</div>
+</div>
+</div>
+<div class="h-px bg-gradient-to-r from-primary/20 via-primary/5 to-transparent"></div>
+<p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed italic">
+                        “臣谨将本月关税所入，并各关口巡查情形，详细开列清单呈阅……”
+                    </p>
+</div>
+</div>
+<!-- Empty State / Loading Indicator style spacer -->
+<div class="flex flex-col items-center justify-center py-12 gap-2 text-slate-400">
+<span class="material-symbols-outlined text-3xl">hourglass_empty</span>
+<p class="text-xs font-medium">暂无更多历史奏折</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark border-t border-primary/10 px-4 pb-2 pt-2 flex justify-between items-center shadow-2xl">
+<a class="flex flex-1 flex-col items-center gap-1 text-primary/50 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<p class="text-[10px] font-bold leading-normal tracking-wide">每日</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">history</span>
+<p class="text-[10px] font-bold leading-normal tracking-wide">历史</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-primary/50 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">temp_preferences_custom</span>
+<p class="text-[10px] font-bold leading-normal tracking-wide">智囊</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-primary/50 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-bold leading-normal tracking-wide">我的</p>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,28 @@
+<view class="category-root">
+  <view class="category-list" wx:if="{{customCate.length > 0}}">
+    <view
+      class="category-card"
+      wx:for="{{customCate}}"
+      wx:key="*this"
+      data-name="{{item}}"
+      bindtap="onSelectCategory"
+    >
+      <text class="category-card-name">{{item}}</text>
+      <view class="category-card-delete" catchtap="onDeleteCategory" data-name="{{item}}">删除</view>
+    </view>
+  </view>
+
+  <view class="category-add-wrap">
+    <view class="category-add-title">自定义添加板块</view>
+    <view class="category-add-row">
+      <input
+        class="category-add-input"
+        placeholder="请输入板块名称（1-8个字）"
+        value="{{inputName}}"
+        maxlength="8"
+        bindinput="onInputName"
+      />
+      <view class="category-add-btn" bindtap="onAddCategory">添加</view>
+    </view>
+  </view>
+</view>

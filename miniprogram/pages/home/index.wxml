@@ -1,0 +1,75 @@
+<view class="home-root">
+  <view class="home-header">
+    <view class="header-card {{stage.name === '战后重建' ? 'header-card-war' : ''}}">
+      <image class="header-palace-bg" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/建筑2.png" mode="aspectFit" />
+      <view class="header-tag">{{countryNameTag}}</view>
+      <view class="stage-line">
+        <text class="stage-name">{{stage.name}}</text>
+        <text class="stage-slogan-suffix"> · {{stage.slogan}}</text>
+      </view>
+      <view class="stage-progress-row">
+        <text class="stage-progress-icon">⚔</text>
+        <text class="stage-progress-text">圣心勤政第{{streakDays}}天</text>
+      </view>
+      <view class="stage-bar-wrap">
+        <view class="stage-bar-track">
+          <view class="stage-bar-fill" style="width: {{stageProgressPercent}}%;"></view>
+        </view>
+        <text class="stage-bar-pct">{{stageProgressPercent}}%</text>
+      </view>
+      <view class="stage-detail-entry" catchtap="toggleStageExpand">
+        <text class="stage-detail-icon">ⓘ</text>
+        <text class="stage-detail-text">点击查看详情</text>
+        <text class="stage-detail-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 国情详情悬浮层：置于国情栏上方，不挤占布局 -->
+  <view class="stage-detail-mask" wx:if="{{stageExpanded}}" catchtap="closeStageDetail"></view>
+  <view class="stage-detail-popup" wx:if="{{stageExpanded}}">
+    <view class="stage-detail-popup-close" bindtap="closeStageDetail">×</view>
+    <view class="stage-detail-popup-inner">
+      <view class="stage-desc">{{stage.desc}}</view>
+      <view class="stage-rules-title">阶段前进规则</view>
+      <view class="stage-rules">{{stageRulesText}}</view>
+    </view>
+  </view>
+
+  <view class="home-main">
+    <view class="section main-action-section">
+      <view class="main-action-label">每日奏折</view>
+      <view class="main-action-sub">{{todaySlogan}}</view>
+      <view class="main-action-btn-wrapper">
+        <view class="home-main-btn" bindtap="goEdit">
+          <view class="home-main-btn-title">批阅今日奏折</view>
+          <view class="home-main-btn-sub">OPEN IMPERIAL MEMORIAL</view>
+        </view>
+      </view>
+      <view class="today-brief">今日已写 {{today.count}} 篇 · {{today.words}} 字</view>
+    </view>
+
+    <view class="section progress-section">
+      <view class="section-title">今日进度</view>
+      <view class="progress-row">
+        <view class="progress-label">今日勤政目标：{{targetsText}}</view>
+        <view class="progress-ratio">已批阅 {{today.count}}/{{targetCount}} 篇</view>
+      </view>
+      <view class="scroll-progress">
+        <view class="scroll-progress-edge scroll-progress-left"></view>
+        <view class="scroll-progress-track">
+          <view class="scroll-progress-fill" style="width: {{progressPercent}}%;"></view>
+        </view>
+        <view class="scroll-progress-edge scroll-progress-right"></view>
+      </view>
+      <view class="progress-hint">{{progressHint}}</view>
+    </view>
+  </view>
+
+  <!-- 首页底部上方的小皇帝 / 小太傅形象：仅在首页出现 -->
+  <view class="home-avatars-wrap">
+    <image class="home-avatar home-avatar-left" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小皇帝.png" mode="aspectFit" />
+    <image class="home-avatar home-avatar-right" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小太傅.png" mode="aspectFit" />
+  </view>
+</view>
+

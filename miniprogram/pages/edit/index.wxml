@@ -1,0 +1,129 @@
+<view class="edit-root">
+  <!-- 主体内容 -->
+  <scroll-view class="edit-scroll" scroll-y="true">
+    <!-- 奏折类别 -->
+    <view class="section">
+      <view class="section-title-row">
+        <view class="section-title-indicator"></view>
+        <view class="section-title">奏折类别</view>
+      </view>
+      <view class="category-row">
+        <block wx:for="{{categories}}" wx:key="label">
+          <view
+            class="category-pill {{index === categoryIndex ? 'category-pill-active' : ''}} {{item.value === 'custom' ? 'category-pill-custom' : ''}}"
+            data-index="{{index}}"
+            bindtap="{{item.label === '自定义' ? 'onCustomCategoryTap' : 'onCategoryTap'}}"
+            bindlongpress="onCategoryLongPress"
+          >
+            <text class="category-pill-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 标题或链接 + 来源类型（合并一行下） -->
+    <view class="section">
+      <view class="section-title-row">
+        <view class="section-title-indicator"></view>
+        <view class="section-title">奏折标题/来源链接</view>
+      </view>
+      <view class="input-wrapper">
+        <input
+          class="input"
+          placeholder="请输入奏折标题或粘贴来源链接"
+          value="{{titleOrLink}}"
+          bindinput="onTitleInput"
+        />
+      </view>
+      <view class="section-title-row" style="margin-top: 16rpx;">
+        <view class="section-title-indicator"></view>
+        <view class="section-title">奏折出处</view>
+      </view>
+      <view class="source-row source-row-compact">
+        <block wx:for="{{sourceTypes}}" wx:key="value">
+          <view
+            class="source-pill {{index === sourceTypeIndex ? 'source-pill-active' : ''}}"
+            data-index="{{index}}"
+            bindtap="onSourceTypeTap"
+          >
+            <text class="source-pill-text">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 奏折正文 -->
+    <view class="section section-emperor">
+      <view class="section-title-row">
+        <view class="section-title-indicator"></view>
+        <view class="section-title">奏折正文</view>
+      </view>
+      <view class="textarea-wrapper">
+        <textarea
+          class="textarea"
+          placeholder="请在此书写奏章，可简可繁，太傅将为你批阅。"
+          value="{{content}}"
+          bindinput="onContentInput"
+          maxlength="-1"
+        />
+        <view class="textarea-hint">本折约 {{content.length}} 字 · 纸短情长，字字珠玑</view>
+      </view>
+      <image class="emperor-float" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小皇帝.png" mode="aspectFit" />
+    </view>
+
+    <!-- 太傅批语（分段展示，在滚动区内） -->
+    <view class="section taifu-section" wx:if="{{aiComment}}">
+      <view class="taifu-header">
+        <view class="taifu-title">【朱批】太傅批语</view>
+      </view>
+      <view class="taifu-scroll">
+        <view class="taifu-scroll-top"></view>
+        <block wx:for="{{aiCommentSections}}" wx:key="title">
+          <view class="taifu-block">
+            <view class="taifu-block-title">{{item.title}}</view>
+            <text class="taifu-block-content">{{item.content}}</text>
+          </view>
+        </block>
+        <view class="taifu-raw" wx:if="{{aiCommentSections.length === 0}}">{{aiComment}}</view>
+        <view class="taifu-scroll-bottom"></view>
+      </view>
+      <view class="taifu-rebatch-row">
+        <view class="secondary-btn taifu-rebatch-btn" bindtap="onRebatch">再请太傅重批</view>
+      </view>
+      <image class="taifu-float" src="cloud://volproject-3goy0xa42ca022a1.766f-volproject-3goy0xa42ca022a1-1369205765/image-UI/小太傅.png" mode="aspectFit" />
+    </view>
+
+    <view class="edit-actions-spacer"></view>
+  </scroll-view>
+
+  <!-- 底部固定操作栏 -->
+  <view class="edit-footer">
+    <view class="primary-btn edit-submit-btn" bindtap="onSubmit" wx:if="{{!isSubmitting}}">
+      呈递太傅批阅（约{{content.length}}字）
+    </view>
+    <view class="primary-btn edit-submit-btn edit-submit-loading" wx:if="{{isSubmitting}}">
+      {{loadingMessage}}
+    </view>
+    <view class="secondary-btn edit-draft-btn" bindtap="onSaveDraft">暂存此折</view>
+  </view>
+
+  <!-- 自定义分类弹窗 -->
+  <view class="custom-modal-mask" wx:if="{{showCustomModal}}" catchtap="closeCustomModal"></view>
+  <view class="custom-modal" wx:if="{{showCustomModal}}">
+    <view class="custom-modal-title">自定义分类</view>
+    <view class="custom-modal-input-wrap">
+      <input
+        class="custom-modal-input"
+        placeholder="输入板块名，1-8个字"
+        value="{{customLabelInput}}"
+        maxlength="8"
+        bindinput="onCustomLabelInput"
+      />
+    </view>
+    <view class="custom-modal-actions">
+      <view class="custom-modal-btn custom-modal-cancel" bindtap="closeCustomModal">取消</view>
+      <view class="custom-modal-btn custom-modal-confirm" bindtap="confirmCustomCategory">确定</view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,572 @@
+@import "../../app.wxss";
+
+.home-root {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.home-header {
+  position: relative;
+  padding: 40rpx 32rpx 16rpx;
+  background-color: #f5f0e6;
+}
+
+.header-card {
+  /* 顶部国情：米白毛玻璃卡片，弱化以衬托主按钮 */
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 20rpx;
+  padding: 24rpx 22rpx;
+  color: #333333;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.06);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+.header-palace-bg {
+  position: absolute;
+  left: 0;
+  right: -40rpx;
+  bottom: -80rpx;
+  height: 390rpx;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* 战后重建阶段：仅加细节描边，保持整体偏米白，主按钮仍是唯一大面积深赤色 */
+.header-card-war {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1rpx solid rgba(200, 64, 50, 0.18);
+  box-shadow: 0 8rpx 22rpx rgba(0, 0, 0, 0.12);
+  border-left-width: 6rpx;
+  border-left-color: #c84032;
+}
+
+.header-card-war .header-tag,
+.header-card-war .stage-name {
+  color: #c84032;
+}
+
+.header-card-war .stage-slogan-suffix,
+.header-card-war .stage-progress-icon,
+.header-card-war .stage-progress-text,
+.header-card-war .stage-detail-icon,
+.header-card-war .stage-detail-text,
+.header-card-war .stage-detail-arrow {
+  color: #8c6b54;
+}
+
+.header-card-war .stage-bar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.header-tag {
+  display: inline-block;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #c84032;
+  margin-bottom: 16rpx;
+}
+
+.stage-line {
+  margin-bottom: 16rpx;
+}
+
+.stage-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #c84032;
+}
+
+.stage-slogan-suffix {
+  font-size: 26rpx;
+  color: #8c6b54;
+  margin-left: 6rpx;
+}
+
+.stage-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.stage-progress-icon {
+  font-size: 28rpx;
+  color: #8c6b54;
+}
+
+.stage-progress-text {
+  font-size: 26rpx;
+  color: #5a402a;
+}
+
+.stage-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.stage-bar-track {
+  flex: 1;
+  height: 6rpx;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999rpx;
+  overflow: hidden;
+  border: none;
+}
+
+.stage-bar-fill {
+  height: 100%;
+  background: #d4af37;
+  border-radius: 999rpx;
+  transition: width 0.3s ease;
+}
+
+.stage-bar-pct {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #8b2118;
+  min-width: 56rpx;
+}
+
+.stage-detail-entry {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.06);
+}
+
+.stage-detail-icon {
+  font-size: 24rpx;
+  color: #8c6b54;
+}
+
+.stage-detail-text {
+  font-size: 24rpx;
+  color: #8c6b54;
+}
+
+.stage-detail-arrow {
+  font-size: 24rpx;
+  color: #8c6b54;
+}
+
+/* 国情详情悬浮层 */
+.stage-detail-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 90;
+}
+
+.stage-detail-popup {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  top: 180rpx;
+  max-height: 70vh;
+  z-index: 91;
+  background: #fdf6e3;
+  border-radius: 20rpx;
+  border: 2rpx solid #ead7b7;
+  box-shadow: 0 16rpx 48rpx rgba(87, 54, 38, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-detail-popup-close {
+  position: absolute;
+  top: 16rpx;
+  right: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 40rpx;
+  color: #8b5a2b;
+  z-index: 2;
+}
+
+.stage-detail-popup-inner {
+  padding: 32rpx 28rpx 40rpx;
+  padding-top: 48rpx;
+  overflow-y: auto;
+  max-height: 65vh;
+}
+
+.stage-detail-popup-inner .stage-desc {
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #4a3a2a;
+  opacity: 0.92;
+}
+
+.stage-detail-popup-inner .stage-rules-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #4a3a2a;
+  margin-top: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.stage-detail-popup-inner .stage-rules {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #7b5a3a;
+  white-space: pre-line;
+}
+
+.home-main {
+  margin-top: 80rpx;
+  flex: 1;
+  min-height: 0;
+  padding: 0 32rpx 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 首页底部上方小人动画区域 */
+.home-avatars-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 178rpx; /* 再上移 8rpx，避免被底部菜单遮挡 */
+  display: flex;
+  justify-content: center; /* 居中排列，两个人物之间保持固定间距 */
+  align-items: flex-end;
+  padding: 0; /* 去掉左右内边距，改用 gap 控制距离 */
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.home-avatar {
+  width: 138rpx;
+  height: 138rpx;
+  opacity: 0.9;
+}
+
+.home-avatar-left {
+  margin-right: 80rpx; /* 再稍微拉开两个人物之间的距离 */
+  animation: home-avatar-bounce-left 2.2s ease-in-out infinite;
+}
+
+.home-avatar-right {
+  animation: home-avatar-bounce-right 2.0s ease-in-out infinite;
+}
+
+@keyframes home-avatar-bounce-left {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-22rpx);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-12rpx);
+  }
+}
+
+@keyframes home-avatar-bounce-right {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-22rpx);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-12rpx);
+  }
+}
+
+.main-action-section {
+  text-align: center;
+  margin: 0 0 12rpx 0;
+  padding: 16rpx 0 24rpx;
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-action-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #c84032;
+  letter-spacing: 2rpx;
+}
+
+.main-action-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8c6b54;
+}
+
+.main-action-btn-wrapper {
+  margin: 24rpx auto 16rpx;
+  width: 100%;
+  max-width: 620rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.today-brief {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8c6b54;
+}
+
+.progress-section {
+  margin-top: 48rpx;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+}
+
+.progress-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.progress-ratio {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #c84032;
+}
+
+.scroll-progress {
+  display: flex;
+  align-items: center;
+  height: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.scroll-progress-edge {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.scroll-progress-left {
+  border-radius: 8rpx 0 0 8rpx;
+}
+
+.scroll-progress-right {
+  background: linear-gradient(90deg, #fdf6e3, #e2d1b5);
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.scroll-progress-track {
+  flex: 1;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999rpx;
+  border: none;
+  overflow: hidden;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: #d4af37;
+  border-radius: 999rpx;
+  transition: width 0.35s ease;
+}
+
+.progress-hint {
+  font-size: 22rpx;
+  color: #8c6b54;
+  text-align: right;
+  font-style: italic;
+}
+
+.home-footer {
+  position: relative;
+  margin-top: auto;
+  /* 减少顶部内边距，缩小与上方内容的空白 */
+  padding: 8rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #e0e0e0;
+  background: #f5f0e6;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 8rpx;
+}
+
+.footer-avatars {
+  position: absolute;
+  top: -84rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 64rpx;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.footer-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  opacity: 0.9;
+}
+
+.footer-avatar-left {
+  animation: avatar-horizon-left 2.2s ease-in-out infinite;
+}
+
+.footer-avatar-right {
+  animation: avatar-horizon-right 2.4s ease-in-out infinite;
+}
+
+@keyframes avatar-horizon-left {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10rpx);
+  }
+}
+
+@keyframes avatar-horizon-right {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10rpx);
+  }
+}
+
+.footer-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  min-height: 88rpx;
+  padding: 12rpx 8rpx;
+  border-radius: 12rpx;
+  color: rgba(51, 51, 51, 0.6);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-nav-item:active {
+  background-color: rgba(174, 4, 4, 0.06);
+}
+
+.footer-nav-active {
+  color: #c84032;
+  font-weight: 700;
+  background-color: rgba(139, 58, 58, 0.06);
+}
+
+.footer-nav-icon {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.footer-nav-label {
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.footer-nav-tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 12rpx;
+  padding: 12rpx 20rpx;
+  background: rgba(92, 64, 51, 0.92);
+  border-radius: 16rpx;
+  max-width: 90%;
+}
+
+.footer-nav-tip-text {
+  font-size: 22rpx;
+  color: #fdf6e3;
+}
+
+.home-main-btn {
+  width: 100%;
+  margin: 0 auto;
+  /* 主按钮：朱红色，整体更明亮，强化召唤感 */
+  background-color: #c84032;
+  color: #f5f0e6;
+  border-radius: 24rpx;
+  padding: 72rpx 40rpx;
+  border: 2rpx solid rgba(212, 175, 55, 0.9);
+  box-shadow: 0 14rpx 30rpx rgba(201, 74, 58, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  animation: home-btn-pulse 2.4s ease-in-out infinite;
+}
+
+.home-main-btn:active {
+  transform: scale(0.985);
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.2);
+}
+
+.home-main-btn-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.25);
+}
+
+.home-main-btn-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+  letter-spacing: 6rpx;
+}
+
+/* 主按钮轻微呼吸动画：亮度与阴影有节奏地起伏，增强吸引力 */
+@keyframes home-btn-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 14rpx 30rpx rgba(201, 74, 58, 0.45);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 18rpx 40rpx rgba(201, 74, 58, 0.6);
+  }
+}
+

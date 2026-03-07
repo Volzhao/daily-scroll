@@ -1,0 +1,43 @@
+.mrzz-tabbar-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: #f5f0e6;
+  border-top: 1rpx solid #e0e0e0;
+  box-shadow: 0 -6rpx 18rpx rgba(0, 0, 0, 0.08);
+  z-index: 999;
+}
+
+.mrzz-tabbar-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  padding: 18rpx 40rpx 16rpx;
+}
+
+.mrzz-tabbar-item {
+  flex: 1;
+  margin: 0 8rpx;
+  padding: 18rpx 0;
+  border-radius: 999rpx;
+  text-align: center;
+  color: #8c6b54;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.mrzz-tabbar-item-active {
+  background-color: rgba(200, 64, 50, 0.16); /* 朱红色透明底框 */
+  border: 2rpx solid #c84032;
+  color: #c84032;
+  box-shadow: 0 0 14rpx rgba(200, 64, 50, 0.3);
+}
+
+.mrzz-tabbar-text {
+  display: inline-block;
+  letter-spacing: 4rpx;
+}
+

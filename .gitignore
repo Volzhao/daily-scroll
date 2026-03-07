@@ -1,0 +1,42 @@
+# Node dependencies
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/
+
+# Build / dist outputs
+dist/
+build/
+coverage/
+
+# Logs & temp files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.tmp
+*.swp
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# WeChat DevTools / CloudBase
+project.private.config.json
+skeleton/
+*.code-workspace
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.local
+
+# Cursor / tooling
+.cursor/
+
