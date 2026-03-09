@@ -10,7 +10,7 @@
 .settings-palace-bg {
   position: absolute;
   left: 50%;
-  top: 720rpx;
+  top: 880rpx;
   width: 92%;
   max-width: 780rpx;
   height: 420rpx;
